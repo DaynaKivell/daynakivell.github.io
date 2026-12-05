@@ -1019,3 +1019,461 @@ footer p {
 .project-image-grid img:hover {
     transform: translateY(-5px);
 }
+
+/* =========================
+   Pomodoro Desk Timer
+   (everything scoped to #pomodoro-timer)
+========================= */
+
+#pomodoro-timer {
+    --pomo-pink: #FF7897;
+    --pomo-pink-light: #FFE8EA;
+    --pomo-navy: #101B3A;
+    --pomo-navy-card: #1B2A52;
+    --pomo-cyan: #4CC9F0;
+    --pomo-ink: #2A1418;
+    scroll-margin-top: 100px;
+}
+
+#pomodoro-timer *,
+#pomodoro-timer *::before,
+#pomodoro-timer *::after {
+    box-sizing: border-box;
+}
+
+/* Card: bands run edge to edge, and the card itself doesn't lift
+   (the photos carry the one hover motion) */
+#pomodoro-timer .project-card {
+    padding: 0;
+    overflow: hidden;
+    transition: none;
+}
+
+#pomodoro-timer .project-card:hover {
+    transform: none;
+}
+
+#pomodoro-timer h3 {
+    font-size: 1.35rem;
+    margin: 0 0 12px 0;
+}
+
+/* Polaroid photos */
+#pomodoro-timer .pomo-polaroid {
+    --pomo-tilt: 0deg;
+    --pomo-lift: 0px;
+    margin: 0;
+    padding: 10px 10px 0 10px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    transform: translateY(var(--pomo-lift)) rotate(var(--pomo-tilt));
+    transition: transform 0.25s ease;
+}
+
+#pomodoro-timer .pomo-polaroid:hover {
+    --pomo-lift: -5px;
+}
+
+#pomodoro-timer .pomo-polaroid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    background: #fff;
+}
+
+#pomodoro-timer .pomo-polaroid figcaption {
+    padding: 8px 4px 10px 4px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+    color: #444;
+}
+
+/* 1. Hero (pink band) */
+#pomodoro-timer .pomo-hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 32px 45px;
+    background: var(--pomo-pink);
+    color: var(--pomo-ink);
+}
+
+#pomodoro-timer .pomo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+#pomodoro-timer .pomo-date {
+    margin: 0;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--pomo-ink);
+}
+
+#pomodoro-timer .pomo-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    background: #E3F6E8;
+    color: #1D6B34;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+#pomodoro-timer .pomo-hero h2 {
+    margin: 0 0 12px 0;
+    color: var(--pomo-ink);
+}
+
+#pomodoro-timer .pomo-hook {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+#pomodoro-timer .pomo-timeline {
+    margin: 0 0 18px 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+#pomodoro-timer .pomo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#pomodoro-timer .pomo-chips li {
+    padding: 4px 12px;
+    border-radius: 30px;
+    border: 1px solid rgba(42, 20, 24, 0.25);
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#pomodoro-timer .pomo-hero-photo {
+    --pomo-tilt: 2deg;
+    width: 250px;
+}
+
+#pomodoro-timer .pomo-hero-photo img {
+    aspect-ratio: 3 / 4;
+}
+
+/* Body: why, designed vs built, table */
+#pomodoro-timer .pomo-body {
+    padding: 32px 45px;
+}
+
+#pomodoro-timer .pomo-why {
+    max-width: 760px;
+    margin-bottom: 28px;
+}
+
+#pomodoro-timer .pomo-why p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+#pomodoro-timer .pomo-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+#pomodoro-timer .pomo-pair img {
+    aspect-ratio: 4 / 3;
+}
+
+#pomodoro-timer .pomo-pair .pomo-polaroid:first-child {
+    --pomo-tilt: -1.5deg;
+}
+
+#pomodoro-timer .pomo-pair .pomo-polaroid:last-child {
+    --pomo-tilt: 1.5deg;
+}
+
+#pomodoro-timer .pomo-contain img {
+    object-fit: contain;
+}
+
+/* Keep the knob in frame when the portrait photo is cropped */
+#pomodoro-timer img[src$="built-front.jpg"] {
+    object-position: 50% 15%;
+}
+
+/* Build strip */
+#pomodoro-timer .pomo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 780px;
+    margin: 24px auto 32px auto;
+    padding: 0;
+    list-style: none;
+}
+
+#pomodoro-timer .pomo-strip .pomo-polaroid {
+    padding: 7px 7px 0 7px;
+}
+
+#pomodoro-timer .pomo-strip li:nth-child(odd) .pomo-polaroid {
+    --pomo-tilt: -1deg;
+}
+
+#pomodoro-timer .pomo-strip li:nth-child(even) .pomo-polaroid {
+    --pomo-tilt: 1deg;
+}
+
+#pomodoro-timer .pomo-strip img {
+    aspect-ratio: 1 / 1;
+}
+
+#pomodoro-timer .pomo-strip figcaption {
+    padding: 6px 2px 8px 2px;
+    font-family: Consolas, Menlo, Monaco, 'Courier New', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 4. What I did (table) */
+#pomodoro-timer .pomo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+#pomodoro-timer .pomo-table th,
+#pomodoro-timer .pomo-table td {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid #eceef3;
+}
+
+#pomodoro-timer .pomo-table thead th {
+    background: var(--pomo-navy);
+    color: #fff;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: none;
+}
+
+#pomodoro-timer .pomo-table thead th:first-child {
+    border-top-left-radius: 10px;
+}
+
+#pomodoro-timer .pomo-table thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+#pomodoro-timer .pomo-table tbody th {
+    width: 20%;
+    color: var(--pomo-ink);
+}
+
+#pomodoro-timer .pomo-table td[data-label="Tools"] {
+    width: 28%;
+    color: #555;
+}
+
+/* 5. How it's wired (navy band) */
+#pomodoro-timer .pomo-wired {
+    padding: 32px 45px;
+    background: var(--pomo-navy);
+    color: #C9D3EC;
+}
+
+#pomodoro-timer .pomo-wired h3 {
+    color: #fff;
+}
+
+#pomodoro-timer .pomo-wired > p {
+    margin: 0;
+}
+
+#pomodoro-timer .pomo-diagram {
+    max-width: 780px;
+    margin: 20px auto 28px auto;
+}
+
+#pomodoro-timer .pomo-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#pomodoro-timer .pomo-inside {
+    max-width: 620px;
+}
+
+#pomodoro-timer .pomo-inside img {
+    aspect-ratio: 4 / 3;
+}
+
+/* 6. Three columns */
+#pomodoro-timer .pomo-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 32px 45px 40px 45px;
+}
+
+#pomodoro-timer .pomo-col h3 {
+    font-size: 1.15rem;
+}
+
+#pomodoro-timer .pomo-col ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+#pomodoro-timer .pomo-col li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+#pomodoro-timer .pomo-col p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+#pomodoro-timer .pomo-wrong {
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--pomo-pink-light);
+    color: var(--pomo-ink);
+}
+
+/* Tablet: three columns become one */
+@media (max-width: 900px) {
+    #pomodoro-timer .pomo-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Phone: everything stacks */
+@media (max-width: 600px) {
+    #pomodoro-timer .pomo-hero,
+    #pomodoro-timer .pomo-body,
+    #pomodoro-timer .pomo-wired,
+    #pomodoro-timer .pomo-columns {
+        padding: 28px 20px;
+    }
+
+    #pomodoro-timer .pomo-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    #pomodoro-timer .pomo-hero h2 {
+        font-size: 1.8rem;
+    }
+
+    #pomodoro-timer .pomo-hero-photo {
+        --pomo-tilt: 1deg;
+        width: min(240px, 85%);
+        justify-self: center;
+    }
+
+    #pomodoro-timer .pomo-pair {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    #pomodoro-timer .pomo-pair .pomo-polaroid:first-child,
+    #pomodoro-timer .pomo-pair .pomo-polaroid:last-child {
+        --pomo-tilt: 0deg;
+    }
+
+    #pomodoro-timer .pomo-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    /* Table rows become cards */
+    #pomodoro-timer .pomo-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    #pomodoro-timer .pomo-table,
+    #pomodoro-timer .pomo-table tbody,
+    #pomodoro-timer .pomo-table tr,
+    #pomodoro-timer .pomo-table th,
+    #pomodoro-timer .pomo-table td {
+        display: block;
+        width: auto;
+    }
+
+    #pomodoro-timer .pomo-table tr {
+        margin-bottom: 14px;
+        border: 1px solid #eceef3;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    #pomodoro-timer .pomo-table tbody th,
+    #pomodoro-timer .pomo-table td[data-label="Tools"] {
+        width: auto;
+    }
+
+    #pomodoro-timer .pomo-table tbody th {
+        background: var(--pomo-pink);
+        border-bottom: none;
+    }
+
+    #pomodoro-timer .pomo-table td {
+        border-bottom: none;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    #pomodoro-timer .pomo-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #777;
+    }
+
+    /* Only the diagram may scroll sideways */
+    #pomodoro-timer .pomo-diagram {
+        overflow-x: auto;
+        scrollbar-color: var(--pomo-cyan) var(--pomo-navy-card);
+    }
+
+    #pomodoro-timer .pomo-diagram svg {
+        min-width: 600px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #pomodoro-timer .pomo-polaroid {
+        transition: none;
+    }
+
+    #pomodoro-timer .pomo-polaroid:hover {
+        --pomo-lift: 0px;
+    }
+}
